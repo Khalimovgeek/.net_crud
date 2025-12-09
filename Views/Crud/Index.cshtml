@@ -1,0 +1,172 @@
+@*@{
+    ViewBag.Title="Crud Table";
+    }
+    @model IEnumerable<student>
+
+        <style>
+            .Add, .Edit {
+                display: none;
+                flex-direction: column;
+            }
+        </style>
+        <script>
+            function showAddForm() {
+                document.querySelector('.Add').style.display = 'flex';
+                document.querySelector('.Edit').style.display = 'none';
+            }
+            function showEditForm() {
+                document.querySelector('.Add').style.display = 'none';
+                document.querySelector('.Edit').style.display = 'flex';
+            }
+        </script>
+        <h1> Student Table</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Course</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model){
+
+                <tr>
+                    <td>@item.ID</td>
+                    <td>@item.Name</td>
+                    <td>@item.Course</td>
+                    <td><button onclick="showEditForm(@item.ID, '@item.Name', '@item.Course')">Edit</button></td>
+                    <td><button onclick="">Delete</button></td>
+                </tr>
+            }
+
+            </tbody>
+        </table>
+
+        <button onclick="showAddForm()"> Add More </button>
+
+        <div class="Add">
+            <form method="post">
+                <label>Name:</label>
+                <input type="text" id="AddName" name="Name">
+
+                <label>Course:</label>
+                <input type="text" id="AddCourse" name="Course">
+
+                <input type="submit" value="Submit">
+            </form>
+        </div>
+
+
+        <div class="Edit">
+            <form method="post" action="/Crud/Edit">
+                <label>Name:</label>
+                <input type="text" id="EditName" name="Name">
+
+                <label>Course:</label>
+                <input type="text" id="EditCourse" name="Course">
+
+                <input type="submit" value="Update">
+            </form>
+        </div>*@
+
+@model IEnumerable<student>
+
+    <style>
+        .Add, .Edit {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px;
+            background: #f2f2f2;
+            border: 1px solid #ccc;
+            width: 250px;
+            margin-top: 10px;
+        }
+    </style>
+
+    <script>
+        function showAddForm() {
+            document.querySelector('.Add').style.display = 'flex';
+            document.querySelector('.Edit').style.display = 'none';
+        }
+
+        function showEditForm(id, name, course) {
+            document.querySelector('.Add').style.display = 'none';
+            document.querySelector('.Edit').style.display = 'flex';
+
+            document.getElementById("EditID").value = id;
+            document.getElementById("EditName").value = name;
+            document.getElementById("EditCourse").value = course;
+        }
+    </script>
+
+    <h1>Student Table</h1>
+
+    <table border="1" cellpadding="6">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th colspan="2">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ID</td>
+                <td>@item.Name</td>
+                <td>@item.Course</td>
+
+                <td>
+                    <button onclick="showEditForm(@item.ID, '@item.Name', '@item.Course')">
+                        Edit
+                    </button>
+                </td>
+
+                <td>
+                    <a href="/Crud/Delete/@item.ID">
+                        <button>Delete</button>
+                    </a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <br />
+
+    <button onclick="showAddForm()">Add Student</button>
+
+    <!-- ADD FORM -->
+    <div class="Add">
+        <h3>Add Student</h3>
+        <form method="post" action="/Crud/Add">
+            <label>Name:</label>
+            <input type="text" name="Name">
+
+            <label>Course:</label>
+            <input type="text" name="Course">
+
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+
+    <!-- EDIT FORM -->
+    <div class="Edit">
+        <h3>Edit Student</h3>
+        <form method="post" action="/Crud/Edit">
+            <input type="hidden" id="EditID" name="ID">
+
+            <label>Name:</label>
+            <input type="text" id="EditName" name="Name">
+
+            <label>Course:</label>
+            <input type="text" id="EditCourse" name="Course">
+
+            <input type="submit" value="Update">
+        </form>
+    </div>
